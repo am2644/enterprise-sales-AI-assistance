@@ -67,3 +67,18 @@ def auth_headers(client: TestClient):
         return cache[username]
 
     return _headers
+
+
+@pytest.fixture
+def clean_phase2_data(admin_conn):
+    """Remove test-created rows from app.* (admin role) before and after a test."""
+
+    def _cleanup() -> None:
+        admin_conn.execute("DELETE FROM app.proforma_audit_log")
+        admin_conn.execute("DELETE FROM app.pending_actions")
+        admin_conn.execute("DELETE FROM app.proformas")
+        admin_conn.execute("DELETE FROM app.behavioral_instructions")
+
+    _cleanup()
+    yield
+    _cleanup()
