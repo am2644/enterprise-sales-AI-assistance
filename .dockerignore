@@ -1,0 +1,27 @@
+.git
+.gitignore
+.venv
+.env
+.env.*
+!.env.example
+.pytest_cache
+.ruff_cache
+.mypy_cache
+**/__pycache__
+*.py[cod]
+frontend
+tests
+.claude
+erp/init
+erp/compose.yaml
+erp/check.sql
+erp-starter.zip
+AI-Engeneering-Task.pdf
+Plain Text.md
+*.log
+logs
+pgdata
+data
+.DS_Store
+.idea
+.vscode
