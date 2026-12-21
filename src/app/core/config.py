@@ -34,6 +34,22 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_model: str = ""
 
+    avalai_api_key: str = ""
+    avalai_api_url: str = "https://api.avalai.ir/v1"
+
+    openai_api_key: str = ""
+    openai_base_url: str = ""
+    openai_embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = 1536
+
+    rerank_api_key: str = ""
+    rerank_base_url: str = ""
+    rerank_model: str = "cohere-rerank-v4.0-fast"
+    rerank_timeout_seconds: float = 10.0
+    embedding_timeout_seconds: float = 15.0
+
+    knowledge_dir: str = "erp/knowledge"
+
     @property
     def sqlalchemy_database_url(self) -> str:
         return to_sqlalchemy_url(self.database_url)
@@ -41,6 +57,22 @@ class Settings(BaseSettings):
     @property
     def sqlalchemy_admin_database_url(self) -> str:
         return to_sqlalchemy_url(self.admin_database_url)
+
+    @property
+    def resolved_openai_api_key(self) -> str:
+        return self.openai_api_key or self.avalai_api_key
+
+    @property
+    def resolved_openai_base_url(self) -> str:
+        return self.openai_base_url or self.avalai_api_url
+
+    @property
+    def resolved_rerank_api_key(self) -> str:
+        return self.rerank_api_key or self.openai_api_key or self.avalai_api_key
+
+    @property
+    def resolved_rerank_base_url(self) -> str:
+        return self.rerank_base_url or self.avalai_api_url
 
 
 @lru_cache

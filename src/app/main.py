@@ -10,14 +10,16 @@ from app.core.exceptions import (
 )
 from app.instructions.router import router as instructions_router
 from app.proformas.router import router as proformas_router
+from app.rag.clients import RAGClientError
+from app.rag.router import router as knowledge_router
 from app.reports.router import router as reports_router
 
 app = FastAPI(
     title="Enterprise Sales AI Assistant API",
-    version="0.2.0",
+    version="0.3.0",
     description=(
-        "Phase 2: transactional proforma engine, concurrency/idempotency, "
-        "and dynamic behavioral instructions"
+        "Phase 3: temporal hybrid RAG pipeline with pgvector, BM25, "
+        "and AvalAI embedding/rerank clients"
     ),
 )
 
@@ -45,6 +47,13 @@ async def unprocessable_handler(
     return JSONResponse(status_code=422, content={"detail": detail})
 
 
+@app.exception_handler(RAGClientError)
+async def rag_client_error_handler(
+    _request: Request, exc: RAGClientError
+) -> JSONResponse:
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
 @app.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -54,3 +63,4 @@ app.include_router(auth_router, prefix="/api/v1")
 app.include_router(reports_router, prefix="/api/v1")
 app.include_router(proformas_router, prefix="/api/v1")
 app.include_router(instructions_router, prefix="/api/v1")
+app.include_router(knowledge_router, prefix="/api/v1")
