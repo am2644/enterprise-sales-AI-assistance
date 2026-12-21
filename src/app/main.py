@@ -1,7 +1,10 @@
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.agent.router import router as agent_router
 from app.auth.router import router as auth_router
+from app.core.config import get_settings
 from app.core.exceptions import (
     ConflictError,
     ForbiddenError,
@@ -14,13 +17,23 @@ from app.rag.clients import RAGClientError
 from app.rag.router import router as knowledge_router
 from app.reports.router import router as reports_router
 
+settings = get_settings()
+
 app = FastAPI(
     title="Enterprise Sales AI Assistant API",
-    version="0.3.0",
+    version="0.4.0",
     description=(
-        "Phase 3: temporal hybrid RAG pipeline with pgvector, BM25, "
-        "and AvalAI embedding/rerank clients"
+        "Phase 4A: sales AI agent with tool calling, guardrails, "
+        "multi-turn memory, and full tracing"
     ),
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -64,3 +77,4 @@ app.include_router(reports_router, prefix="/api/v1")
 app.include_router(proformas_router, prefix="/api/v1")
 app.include_router(instructions_router, prefix="/api/v1")
 app.include_router(knowledge_router, prefix="/api/v1")
+app.include_router(agent_router, prefix="/api/v1")

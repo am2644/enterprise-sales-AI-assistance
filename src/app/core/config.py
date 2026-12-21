@@ -32,7 +32,13 @@ class Settings(BaseSettings):
 
     llm_api_key: str = ""
     llm_base_url: str = ""
-    llm_model: str = ""
+    llm_model: str = "deepseek-v4-flash"
+    llm_timeout_seconds: float = 30.0
+    llm_max_retries: int = 2
+    llm_temperature: float = 0.0
+    agent_max_tool_iterations: int = 8
+
+    cors_origins: str = "http://localhost:3000"
 
     avalai_api_key: str = ""
     avalai_api_url: str = "https://api.avalai.ir/v1"
@@ -57,6 +63,22 @@ class Settings(BaseSettings):
     @property
     def sqlalchemy_admin_database_url(self) -> str:
         return to_sqlalchemy_url(self.admin_database_url)
+
+    @property
+    def resolved_llm_api_key(self) -> str:
+        return self.llm_api_key or self.openai_api_key or self.avalai_api_key
+
+    @property
+    def resolved_llm_base_url(self) -> str:
+        return self.llm_base_url or self.openai_base_url or self.avalai_api_url
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [
+            origin.strip()
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
 
     @property
     def resolved_openai_api_key(self) -> str:
