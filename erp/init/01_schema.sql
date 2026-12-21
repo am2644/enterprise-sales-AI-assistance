@@ -1,0 +1,11 @@
+BEGIN;
+CREATE SCHEMA source;
+SET search_path=source;
+CREATE TABLE customers(id int PRIMARY KEY, name text NOT NULL, branch text NOT NULL, tier text NOT NULL);
+CREATE TABLE services(id int PRIMARY KEY, name text NOT NULL, unit text NOT NULL, price_rial bigint NOT NULL CHECK(price_rial>0), active boolean NOT NULL);
+CREATE TABLE invoices(id int PRIMARY KEY, customer_id int NOT NULL REFERENCES customers, issued date NOT NULL, due date NOT NULL CHECK(due>=issued), status text NOT NULL CHECK(status IN ('posted','void')));
+CREATE TABLE lines(invoice_id int REFERENCES invoices, service_id int REFERENCES services, qty int NOT NULL CHECK(qty>0), unit_rial bigint NOT NULL CHECK(unit_rial>0), discount_pct int NOT NULL CHECK(discount_pct BETWEEN 0 AND 100), PRIMARY KEY(invoice_id,service_id));
+CREATE TABLE payments(id int PRIMARY KEY, invoice_id int NOT NULL REFERENCES invoices, paid_on date NOT NULL, amount_rial bigint NOT NULL CHECK(amount_rial>0));
+CREATE INDEX ON invoices(customer_id,issued);
+CREATE INDEX ON payments(invoice_id);
+COMMIT;

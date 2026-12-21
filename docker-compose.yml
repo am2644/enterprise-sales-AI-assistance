@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: local_demo
+      POSTGRES_DB: erp
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./erp/init:/docker-entrypoint-initdb.d:ro
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "erp"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  data:
