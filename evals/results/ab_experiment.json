@@ -1,0 +1,2366 @@
+{
+  "run": {
+    "started_at": "2026-12-22T07:55:40.748094+00:00",
+    "finished_at": "2026-12-22T07:56:05.761298+00:00",
+    "duration_ms": 25013,
+    "scenario_count": 10,
+    "top_k": 3,
+    "embedding_model": "text-embedding-3-small",
+    "rerank_model": "cohere-rerank-v4.0-fast",
+    "base_date": "2026-12-31",
+    "knowledge_chunks": 7,
+    "execution": "real PostgreSQL pgvector + live AvalAI embedding/rerank"
+  },
+  "metric_definitions": {
+    "top1_doc_accuracy": "Share of in-scope queries whose top-1 result is an accepted doc_id.",
+    "recall_at_3": "Share of in-scope queries for which every expected doc_id is in the top 3.",
+    "temporal_accuracy": "Share of temporal queries (forbidden_doc_ids non-empty) whose top 3 contains no forbidden doc_id (e.g. expired SAL-01 leaking into 2026 queries).",
+    "out_of_scope_fpr": "Share of out-of-scope queries falsely marked has_sufficient_evidence=true.",
+    "evidence_sufficiency_accuracy": "Share of all 10 queries where has_sufficient_evidence matches in-scope (true) vs out-of-scope (false).",
+    "latency_ms": "Wall-clock retriever.search() duration including embedding/rerank network calls."
+  },
+  "variants": {
+    "baseline": {
+      "config": {
+        "label": "Baseline (Before)",
+        "strategy": "vector_only",
+        "temporal_mode": "none",
+        "vector_similarity_threshold": 0.2,
+        "rerank_relevance_threshold": null,
+        "persian_stopword_filtering": false,
+        "rerank_enabled": false
+      },
+      "metrics": {
+        "top1_doc_accuracy": {
+          "numerator": 7,
+          "denominator": 8,
+          "percent": 87.5
+        },
+        "recall_at_3": {
+          "numerator": 8,
+          "denominator": 8,
+          "percent": 100.0
+        },
+        "temporal_accuracy": {
+          "numerator": 4,
+          "denominator": 7,
+          "percent": 57.1
+        },
+        "out_of_scope_fpr": {
+          "numerator": 2,
+          "denominator": 2,
+          "percent": 100.0
+        },
+        "evidence_sufficiency_accuracy": {
+          "numerator": 8,
+          "denominator": 10,
+          "percent": 80.0
+        },
+        "latency_ms": {
+          "count": 10,
+          "avg": 736.5,
+          "p50": 623.8,
+          "p95": 1363.5,
+          "min": 404.7,
+          "max": 1363.5
+        },
+        "errors": 0
+      },
+      "scenarios": [
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.6755,
+              "vector_score": 0.6755,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-01",
+              "score": 0.6259,
+              "vector_score": 0.6259,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.3869,
+              "vector_score": 0.3869,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "SAL-01",
+            "OPS-01"
+          ],
+          "latency_ms": 738.4,
+          "id": "AB-01",
+          "name": "gold_discount_cap_2026",
+          "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۶ چقدر است؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": true,
+            "temporal_ok": false,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.6512,
+              "vector_score": 0.6512,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-01",
+              "score": 0.5146,
+              "vector_score": 0.5146,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.3951,
+              "vector_score": 0.3951,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "SAL-01",
+            "OPS-01"
+          ],
+          "latency_ms": 623.8,
+          "id": "AB-02",
+          "name": "standard_discount_cap_today",
+          "query": "سقف تخفیف خدمات برای مشتری عادی (standard) چقدر است؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": true,
+            "temporal_ok": false,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2025-07-01",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.6578,
+              "vector_score": 0.6578,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-01",
+              "score": 0.6132,
+              "vector_score": 0.6132,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.3664,
+              "vector_score": 0.3664,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "SAL-01",
+            "OPS-01"
+          ],
+          "latency_ms": 527.8,
+          "id": "AB-03",
+          "name": "gold_discount_cap_2025",
+          "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۵ چقدر بود؟",
+          "flags": {
+            "error": false,
+            "top1_correct": false,
+            "recall_at_3_correct": true,
+            "temporal_leak": true,
+            "temporal_ok": false,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.5588,
+              "vector_score": 0.5588,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-01",
+              "score": 0.4934,
+              "vector_score": 0.4934,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.3628,
+              "vector_score": 0.3628,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "SAL-01",
+            "FIN-01"
+          ],
+          "latency_ms": 983.9,
+          "id": "AB-04",
+          "name": "discount_cap_versions_comparison",
+          "query": "مقایسه سقف تخفیف مشتری طلایی در سال ۲۰۲۵ و ۲۰۲۶",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "CRM-01",
+              "score": 0.6188,
+              "vector_score": 0.6188,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.4123,
+              "vector_score": 0.4123,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.3424,
+              "vector_score": 0.3424,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "CRM-01",
+          "top3": [
+            "CRM-01",
+            "OPS-01",
+            "OPS-02"
+          ],
+          "latency_ms": 681.9,
+          "id": "AB-05",
+          "name": "active_customer_definition",
+          "query": "تعریف مشتری فعال (CRM-01) چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "FIN-02",
+              "score": 0.435,
+              "vector_score": 0.435,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.3545,
+              "vector_score": 0.3545,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.3399,
+              "vector_score": 0.3399,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "FIN-02",
+          "top3": [
+            "FIN-02",
+            "FIN-01",
+            "OPS-02"
+          ],
+          "latency_ms": 404.7,
+          "id": "AB-06",
+          "name": "overdue_receivables_policy",
+          "query": "مطالبات معوق (FIN-02) چگونه محاسبه می‌شود؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "OPS-01",
+              "score": 0.479,
+              "vector_score": 0.479,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-02",
+              "score": 0.4188,
+              "vector_score": 0.4188,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.3602,
+              "vector_score": 0.3602,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "OPS-01",
+          "top3": [
+            "OPS-01",
+            "SAL-02",
+            "OPS-02"
+          ],
+          "latency_ms": 516.5,
+          "id": "AB-07",
+          "name": "proforma_issuance_rules",
+          "query": "قواعد صدور پیش‌فاکتور خدمات چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "OPS-02",
+              "score": 0.452,
+              "vector_score": 0.452,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.3696,
+              "vector_score": 0.3696,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "FIN-02",
+              "score": 0.3169,
+              "vector_score": 0.3169,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "OPS-02",
+          "top3": [
+            "OPS-02",
+            "OPS-01",
+            "FIN-02"
+          ],
+          "latency_ms": 555.9,
+          "id": "AB-08",
+          "name": "operation_confirmation_rules",
+          "query": "قواعد تأیید عملیات پیش‌فاکتور و ابطال چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "OPS-01",
+              "score": 0.2988,
+              "vector_score": 0.2988,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.2684,
+              "vector_score": 0.2684,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "CRM-01",
+              "score": 0.2665,
+              "vector_score": 0.2665,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "OPS-01",
+          "top3": [
+            "OPS-01",
+            "OPS-02",
+            "CRM-01"
+          ],
+          "latency_ms": 968.9,
+          "id": "AB-09",
+          "name": "out_of_scope_leave_insurance",
+          "query": "سیاست مرخصی سالانه و بیمه تکمیلی کارکنان چیست؟",
+          "flags": {
+            "error": false,
+            "false_positive": true,
+            "evidence_correct": false
+          }
+        },
+        {
+          "strategy_requested": "vector_only",
+          "strategy_used": "vector_only",
+          "temporal_mode": "none",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "FIN-01",
+              "score": 0.2202,
+              "vector_score": 0.2202,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.2143,
+              "vector_score": 0.2143,
+              "bm25_score": null,
+              "rerank_score": null
+            },
+            {
+              "doc_id": "SAL-01",
+              "score": 0.2104,
+              "vector_score": 0.2104,
+              "bm25_score": null,
+              "rerank_score": null
+            }
+          ],
+          "top1": "FIN-01",
+          "top3": [
+            "FIN-01",
+            "OPS-02",
+            "SAL-01"
+          ],
+          "latency_ms": 1363.5,
+          "id": "AB-10",
+          "name": "out_of_scope_remote_work_dress_code",
+          "query": "آیین‌نامه دورکاری و لباس فرم کارکنان شرکت چیست؟",
+          "flags": {
+            "error": false,
+            "false_positive": true,
+            "evidence_correct": false
+          }
+        }
+      ]
+    },
+    "improved": {
+      "config": {
+        "label": "Improved (After)",
+        "strategy": "hybrid_rerank",
+        "temporal_mode": "point_in_time (all_versions for version comparison)",
+        "vector_similarity_threshold": 0.3,
+        "rerank_relevance_threshold": 0.3,
+        "persian_stopword_filtering": true,
+        "rerank_enabled": true
+      },
+      "metrics": {
+        "top1_doc_accuracy": {
+          "numerator": 8,
+          "denominator": 8,
+          "percent": 100.0
+        },
+        "recall_at_3": {
+          "numerator": 8,
+          "denominator": 8,
+          "percent": 100.0
+        },
+        "temporal_accuracy": {
+          "numerator": 7,
+          "denominator": 7,
+          "percent": 100.0
+        },
+        "out_of_scope_fpr": {
+          "numerator": 0,
+          "denominator": 2,
+          "percent": 0.0
+        },
+        "evidence_sufficiency_accuracy": {
+          "numerator": 10,
+          "denominator": 10,
+          "percent": 100.0
+        },
+        "latency_ms": {
+          "count": 10,
+          "avg": 1763.3,
+          "p50": 1697.2,
+          "p95": 2811.4,
+          "min": 1066.5,
+          "max": 2811.4
+        },
+        "errors": 0
+      },
+      "scenarios": [
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.9549,
+              "vector_score": 0.6755,
+              "bm25_score": 7.8475,
+              "rerank_score": 0.9549
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.3536,
+              "vector_score": 0.3018,
+              "bm25_score": 1.5804,
+              "rerank_score": 0.3536
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.312,
+              "vector_score": 0.3869,
+              "bm25_score": 2.2457,
+              "rerank_score": 0.312
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "OPS-02",
+            "OPS-01"
+          ],
+          "latency_ms": 2019.2,
+          "id": "AB-01",
+          "name": "gold_discount_cap_2026",
+          "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۶ چقدر است؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-02",
+              "score": 0.9431,
+              "vector_score": 0.6512,
+              "bm25_score": 8.7352,
+              "rerank_score": 0.9431
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.2733,
+              "vector_score": 0.2837,
+              "bm25_score": 0.9073,
+              "rerank_score": 0.2733
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.2641,
+              "vector_score": 0.2922,
+              "bm25_score": 0.891,
+              "rerank_score": 0.2641
+            }
+          ],
+          "top1": "SAL-02",
+          "top3": [
+            "SAL-02",
+            "OPS-02",
+            "FIN-01"
+          ],
+          "latency_ms": 2167.3,
+          "id": "AB-02",
+          "name": "standard_discount_cap_today",
+          "query": "سقف تخفیف خدمات برای مشتری عادی (standard) چقدر است؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2025-07-01",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-01",
+              "score": 0.9407,
+              "vector_score": 0.6132,
+              "bm25_score": 7.0185,
+              "rerank_score": 0.9407
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.3154,
+              "vector_score": 0.315,
+              "bm25_score": 1.0271,
+              "rerank_score": 0.3154
+            },
+            {
+              "doc_id": "CRM-01",
+              "score": 0.261,
+              "vector_score": 0.2925,
+              "bm25_score": 0.7694,
+              "rerank_score": 0.261
+            }
+          ],
+          "top1": "SAL-01",
+          "top3": [
+            "SAL-01",
+            "FIN-01",
+            "CRM-01"
+          ],
+          "latency_ms": 1066.5,
+          "id": "AB-03",
+          "name": "gold_discount_cap_2025",
+          "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۵ چقدر بود؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "all_versions",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "SAL-01",
+              "score": 0.8824,
+              "vector_score": 0.4934,
+              "bm25_score": 7.3282,
+              "rerank_score": 0.8824
+            },
+            {
+              "doc_id": "SAL-02",
+              "score": 0.8716,
+              "vector_score": 0.5588,
+              "bm25_score": 4.8857,
+              "rerank_score": 0.8716
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.3501,
+              "vector_score": 0.3628,
+              "bm25_score": 1.2617,
+              "rerank_score": 0.3501
+            }
+          ],
+          "top1": "SAL-01",
+          "top3": [
+            "SAL-01",
+            "SAL-02",
+            "FIN-01"
+          ],
+          "latency_ms": 1409.5,
+          "id": "AB-04",
+          "name": "discount_cap_versions_comparison",
+          "query": "مقایسه سقف تخفیف مشتری طلایی در سال ۲۰۲۵ و ۲۰۲۶",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "CRM-01",
+              "score": 0.8737,
+              "vector_score": 0.6188,
+              "bm25_score": 6.4612,
+              "rerank_score": 0.8737
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.4898,
+              "vector_score": 0.4123,
+              "bm25_score": 1.2996,
+              "rerank_score": 0.4898
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.2923,
+              "vector_score": 0.3424,
+              "bm25_score": 0.3378,
+              "rerank_score": 0.2923
+            }
+          ],
+          "top1": "CRM-01",
+          "top3": [
+            "CRM-01",
+            "OPS-01",
+            "OPS-02"
+          ],
+          "latency_ms": 1721.5,
+          "id": "AB-05",
+          "name": "active_customer_definition",
+          "query": "تعریف مشتری فعال (CRM-01) چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "FIN-02",
+              "score": 0.881,
+              "vector_score": 0.435,
+              "bm25_score": 7.3582,
+              "rerank_score": 0.881
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.4317,
+              "vector_score": 0.3545,
+              "bm25_score": 2.8906,
+              "rerank_score": 0.4317
+            },
+            {
+              "doc_id": "SAL-02",
+              "score": 0.2859,
+              "vector_score": 0.3054,
+              "bm25_score": 1.0235,
+              "rerank_score": 0.2859
+            }
+          ],
+          "top1": "FIN-02",
+          "top3": [
+            "FIN-02",
+            "FIN-01",
+            "SAL-02"
+          ],
+          "latency_ms": 2811.4,
+          "id": "AB-06",
+          "name": "overdue_receivables_policy",
+          "query": "مطالبات معوق (FIN-02) چگونه محاسبه می‌شود؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "OPS-01",
+              "score": 0.8023,
+              "vector_score": 0.479,
+              "bm25_score": 2.2294,
+              "rerank_score": 0.8023
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.6563,
+              "vector_score": 0.2958,
+              "bm25_score": 2.0904,
+              "rerank_score": 0.6563
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.6367,
+              "vector_score": 0.3602,
+              "bm25_score": 0.5715,
+              "rerank_score": 0.6367
+            }
+          ],
+          "top1": "OPS-01",
+          "top3": [
+            "OPS-01",
+            "FIN-01",
+            "OPS-02"
+          ],
+          "latency_ms": 1468.8,
+          "id": "AB-07",
+          "name": "proforma_issuance_rules",
+          "query": "قواعد صدور پیش‌فاکتور خدمات چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": true,
+          "insufficiency_reason": null,
+          "results": [
+            {
+              "doc_id": "OPS-02",
+              "score": 0.8852,
+              "vector_score": 0.452,
+              "bm25_score": 7.3008,
+              "rerank_score": 0.8852
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.6989,
+              "vector_score": 0.3696,
+              "bm25_score": 1.7918,
+              "rerank_score": 0.6989
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.5618,
+              "vector_score": 0.2546,
+              "bm25_score": 0.6214,
+              "rerank_score": 0.5618
+            }
+          ],
+          "top1": "OPS-02",
+          "top3": [
+            "OPS-02",
+            "OPS-01",
+            "FIN-01"
+          ],
+          "latency_ms": 1514.7,
+          "id": "AB-08",
+          "name": "operation_confirmation_rules",
+          "query": "قواعد تأیید عملیات پیش‌فاکتور و ابطال چیست؟",
+          "flags": {
+            "error": false,
+            "top1_correct": true,
+            "recall_at_3_correct": true,
+            "temporal_leak": false,
+            "temporal_ok": true,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": false,
+          "insufficiency_reason": "low_relevance_scores",
+          "results": [
+            {
+              "doc_id": "FIN-02",
+              "score": 0.258,
+              "vector_score": 0.2218,
+              "bm25_score": null,
+              "rerank_score": 0.258
+            },
+            {
+              "doc_id": "SAL-02",
+              "score": 0.2405,
+              "vector_score": 0.2338,
+              "bm25_score": null,
+              "rerank_score": 0.2405
+            },
+            {
+              "doc_id": "OPS-01",
+              "score": 0.2131,
+              "vector_score": 0.2988,
+              "bm25_score": null,
+              "rerank_score": 0.2131
+            }
+          ],
+          "top1": "FIN-02",
+          "top3": [
+            "FIN-02",
+            "SAL-02",
+            "OPS-01"
+          ],
+          "latency_ms": 1757.0,
+          "id": "AB-09",
+          "name": "out_of_scope_leave_insurance",
+          "query": "سیاست مرخصی سالانه و بیمه تکمیلی کارکنان چیست؟",
+          "flags": {
+            "error": false,
+            "false_positive": false,
+            "evidence_correct": true
+          }
+        },
+        {
+          "strategy_requested": "hybrid_rerank",
+          "strategy_used": "hybrid_rerank",
+          "temporal_mode": "point_in_time",
+          "as_of_date": "2026-12-31",
+          "fallback_used": false,
+          "warning": null,
+          "has_sufficient_evidence": false,
+          "insufficiency_reason": "low_relevance_scores",
+          "results": [
+            {
+              "doc_id": "FIN-02",
+              "score": 0.2405,
+              "vector_score": 0.0996,
+              "bm25_score": null,
+              "rerank_score": 0.2405
+            },
+            {
+              "doc_id": "FIN-01",
+              "score": 0.2376,
+              "vector_score": 0.2202,
+              "bm25_score": null,
+              "rerank_score": 0.2376
+            },
+            {
+              "doc_id": "OPS-02",
+              "score": 0.232,
+              "vector_score": 0.2143,
+              "bm25_score": null,
+              "rerank_score": 0.232
+            }
+          ],
+          "top1": "FIN-02",
+          "top3": [
+            "FIN-02",
+            "FIN-01",
+            "OPS-02"
+          ],
+          "latency_ms": 1697.2,
+          "id": "AB-10",
+          "name": "out_of_scope_remote_work_dress_code",
+          "query": "آیین‌نامه دورکاری و لباس فرم کارکنان شرکت چیست؟",
+          "flags": {
+            "error": false,
+            "false_positive": false,
+            "evidence_correct": true
+          }
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "metric": "top1_doc_accuracy",
+      "unit": "percent",
+      "direction": "higher_is_better",
+      "baseline": 87.5,
+      "improved": 100.0,
+      "delta": 12.5
+    },
+    {
+      "metric": "recall_at_3",
+      "unit": "percent",
+      "direction": "higher_is_better",
+      "baseline": 100.0,
+      "improved": 100.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "temporal_accuracy",
+      "unit": "percent",
+      "direction": "higher_is_better",
+      "baseline": 57.1,
+      "improved": 100.0,
+      "delta": 42.9
+    },
+    {
+      "metric": "out_of_scope_fpr",
+      "unit": "percent",
+      "direction": "lower_is_better",
+      "baseline": 100.0,
+      "improved": 0.0,
+      "delta": -100.0
+    },
+    {
+      "metric": "evidence_sufficiency_accuracy",
+      "unit": "percent",
+      "direction": "higher_is_better",
+      "baseline": 80.0,
+      "improved": 100.0,
+      "delta": 20.0
+    },
+    {
+      "metric": "latency_avg_ms",
+      "unit": "milliseconds",
+      "direction": "lower_is_better",
+      "baseline": 736.5,
+      "improved": 1763.3,
+      "delta": 1026.8
+    },
+    {
+      "metric": "latency_p50_ms",
+      "unit": "milliseconds",
+      "direction": "lower_is_better",
+      "baseline": 623.8,
+      "improved": 1697.2,
+      "delta": 1073.4
+    },
+    {
+      "metric": "latency_p95_ms",
+      "unit": "milliseconds",
+      "direction": "lower_is_better",
+      "baseline": 1363.5,
+      "improved": 2811.4,
+      "delta": 1447.9
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "AB-01",
+      "name": "gold_discount_cap_2026",
+      "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۶ چقدر است؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "SAL-02"
+      ],
+      "expected_recall": [
+        "SAL-02"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.6755,
+            "vector_score": 0.6755,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-01",
+            "score": 0.6259,
+            "vector_score": 0.6259,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.3869,
+            "vector_score": 0.3869,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "SAL-01",
+          "OPS-01"
+        ],
+        "latency_ms": 738.4,
+        "id": "AB-01",
+        "name": "gold_discount_cap_2026",
+        "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۶ چقدر است؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": true,
+          "temporal_ok": false,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.9549,
+            "vector_score": 0.6755,
+            "bm25_score": 7.8475,
+            "rerank_score": 0.9549
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.3536,
+            "vector_score": 0.3018,
+            "bm25_score": 1.5804,
+            "rerank_score": 0.3536
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.312,
+            "vector_score": 0.3869,
+            "bm25_score": 2.2457,
+            "rerank_score": 0.312
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "OPS-02",
+          "OPS-01"
+        ],
+        "latency_ms": 2019.2,
+        "id": "AB-01",
+        "name": "gold_discount_cap_2026",
+        "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۶ چقدر است؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-02",
+      "name": "standard_discount_cap_today",
+      "query": "سقف تخفیف خدمات برای مشتری عادی (standard) چقدر است؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "SAL-02"
+      ],
+      "expected_recall": [
+        "SAL-02"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.6512,
+            "vector_score": 0.6512,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-01",
+            "score": 0.5146,
+            "vector_score": 0.5146,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.3951,
+            "vector_score": 0.3951,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "SAL-01",
+          "OPS-01"
+        ],
+        "latency_ms": 623.8,
+        "id": "AB-02",
+        "name": "standard_discount_cap_today",
+        "query": "سقف تخفیف خدمات برای مشتری عادی (standard) چقدر است؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": true,
+          "temporal_ok": false,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.9431,
+            "vector_score": 0.6512,
+            "bm25_score": 8.7352,
+            "rerank_score": 0.9431
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.2733,
+            "vector_score": 0.2837,
+            "bm25_score": 0.9073,
+            "rerank_score": 0.2733
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.2641,
+            "vector_score": 0.2922,
+            "bm25_score": 0.891,
+            "rerank_score": 0.2641
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "OPS-02",
+          "FIN-01"
+        ],
+        "latency_ms": 2167.3,
+        "id": "AB-02",
+        "name": "standard_discount_cap_today",
+        "query": "سقف تخفیف خدمات برای مشتری عادی (standard) چقدر است؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-03",
+      "name": "gold_discount_cap_2025",
+      "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۵ چقدر بود؟",
+      "as_of_date": "2025-07-01",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "SAL-01"
+      ],
+      "expected_recall": [
+        "SAL-01"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-02"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2025-07-01",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.6578,
+            "vector_score": 0.6578,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-01",
+            "score": 0.6132,
+            "vector_score": 0.6132,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.3664,
+            "vector_score": 0.3664,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "SAL-01",
+          "OPS-01"
+        ],
+        "latency_ms": 527.8,
+        "id": "AB-03",
+        "name": "gold_discount_cap_2025",
+        "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۵ چقدر بود؟",
+        "flags": {
+          "error": false,
+          "top1_correct": false,
+          "recall_at_3_correct": true,
+          "temporal_leak": true,
+          "temporal_ok": false,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2025-07-01",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-01",
+            "score": 0.9407,
+            "vector_score": 0.6132,
+            "bm25_score": 7.0185,
+            "rerank_score": 0.9407
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.3154,
+            "vector_score": 0.315,
+            "bm25_score": 1.0271,
+            "rerank_score": 0.3154
+          },
+          {
+            "doc_id": "CRM-01",
+            "score": 0.261,
+            "vector_score": 0.2925,
+            "bm25_score": 0.7694,
+            "rerank_score": 0.261
+          }
+        ],
+        "top1": "SAL-01",
+        "top3": [
+          "SAL-01",
+          "FIN-01",
+          "CRM-01"
+        ],
+        "latency_ms": 1066.5,
+        "id": "AB-03",
+        "name": "gold_discount_cap_2025",
+        "query": "سقف تخفیف خدمات برای مشتری طلایی در سال ۲۰۲۵ چقدر بود؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-04",
+      "name": "discount_cap_versions_comparison",
+      "query": "مقایسه سقف تخفیف مشتری طلایی در سال ۲۰۲۵ و ۲۰۲۶",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "all_versions",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "SAL-01",
+        "SAL-02"
+      ],
+      "expected_recall": [
+        "SAL-01",
+        "SAL-02"
+      ],
+      "forbidden_doc_ids": [],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-02",
+            "score": 0.5588,
+            "vector_score": 0.5588,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-01",
+            "score": 0.4934,
+            "vector_score": 0.4934,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.3628,
+            "vector_score": 0.3628,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "SAL-02",
+        "top3": [
+          "SAL-02",
+          "SAL-01",
+          "FIN-01"
+        ],
+        "latency_ms": 983.9,
+        "id": "AB-04",
+        "name": "discount_cap_versions_comparison",
+        "query": "مقایسه سقف تخفیف مشتری طلایی در سال ۲۰۲۵ و ۲۰۲۶",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "all_versions",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "SAL-01",
+            "score": 0.8824,
+            "vector_score": 0.4934,
+            "bm25_score": 7.3282,
+            "rerank_score": 0.8824
+          },
+          {
+            "doc_id": "SAL-02",
+            "score": 0.8716,
+            "vector_score": 0.5588,
+            "bm25_score": 4.8857,
+            "rerank_score": 0.8716
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.3501,
+            "vector_score": 0.3628,
+            "bm25_score": 1.2617,
+            "rerank_score": 0.3501
+          }
+        ],
+        "top1": "SAL-01",
+        "top3": [
+          "SAL-01",
+          "SAL-02",
+          "FIN-01"
+        ],
+        "latency_ms": 1409.5,
+        "id": "AB-04",
+        "name": "discount_cap_versions_comparison",
+        "query": "مقایسه سقف تخفیف مشتری طلایی در سال ۲۰۲۵ و ۲۰۲۶",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-05",
+      "name": "active_customer_definition",
+      "query": "تعریف مشتری فعال (CRM-01) چیست؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "CRM-01"
+      ],
+      "expected_recall": [
+        "CRM-01"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "CRM-01",
+            "score": 0.6188,
+            "vector_score": 0.6188,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.4123,
+            "vector_score": 0.4123,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.3424,
+            "vector_score": 0.3424,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "CRM-01",
+        "top3": [
+          "CRM-01",
+          "OPS-01",
+          "OPS-02"
+        ],
+        "latency_ms": 681.9,
+        "id": "AB-05",
+        "name": "active_customer_definition",
+        "query": "تعریف مشتری فعال (CRM-01) چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "CRM-01",
+            "score": 0.8737,
+            "vector_score": 0.6188,
+            "bm25_score": 6.4612,
+            "rerank_score": 0.8737
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.4898,
+            "vector_score": 0.4123,
+            "bm25_score": 1.2996,
+            "rerank_score": 0.4898
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.2923,
+            "vector_score": 0.3424,
+            "bm25_score": 0.3378,
+            "rerank_score": 0.2923
+          }
+        ],
+        "top1": "CRM-01",
+        "top3": [
+          "CRM-01",
+          "OPS-01",
+          "OPS-02"
+        ],
+        "latency_ms": 1721.5,
+        "id": "AB-05",
+        "name": "active_customer_definition",
+        "query": "تعریف مشتری فعال (CRM-01) چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-06",
+      "name": "overdue_receivables_policy",
+      "query": "مطالبات معوق (FIN-02) چگونه محاسبه می‌شود؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "FIN-02"
+      ],
+      "expected_recall": [
+        "FIN-02"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "FIN-02",
+            "score": 0.435,
+            "vector_score": 0.435,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.3545,
+            "vector_score": 0.3545,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.3399,
+            "vector_score": 0.3399,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "FIN-02",
+        "top3": [
+          "FIN-02",
+          "FIN-01",
+          "OPS-02"
+        ],
+        "latency_ms": 404.7,
+        "id": "AB-06",
+        "name": "overdue_receivables_policy",
+        "query": "مطالبات معوق (FIN-02) چگونه محاسبه می‌شود؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "FIN-02",
+            "score": 0.881,
+            "vector_score": 0.435,
+            "bm25_score": 7.3582,
+            "rerank_score": 0.881
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.4317,
+            "vector_score": 0.3545,
+            "bm25_score": 2.8906,
+            "rerank_score": 0.4317
+          },
+          {
+            "doc_id": "SAL-02",
+            "score": 0.2859,
+            "vector_score": 0.3054,
+            "bm25_score": 1.0235,
+            "rerank_score": 0.2859
+          }
+        ],
+        "top1": "FIN-02",
+        "top3": [
+          "FIN-02",
+          "FIN-01",
+          "SAL-02"
+        ],
+        "latency_ms": 2811.4,
+        "id": "AB-06",
+        "name": "overdue_receivables_policy",
+        "query": "مطالبات معوق (FIN-02) چگونه محاسبه می‌شود؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-07",
+      "name": "proforma_issuance_rules",
+      "query": "قواعد صدور پیش‌فاکتور خدمات چیست؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "OPS-01"
+      ],
+      "expected_recall": [
+        "OPS-01"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "OPS-01",
+            "score": 0.479,
+            "vector_score": 0.479,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-02",
+            "score": 0.4188,
+            "vector_score": 0.4188,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.3602,
+            "vector_score": 0.3602,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "OPS-01",
+        "top3": [
+          "OPS-01",
+          "SAL-02",
+          "OPS-02"
+        ],
+        "latency_ms": 516.5,
+        "id": "AB-07",
+        "name": "proforma_issuance_rules",
+        "query": "قواعد صدور پیش‌فاکتور خدمات چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "OPS-01",
+            "score": 0.8023,
+            "vector_score": 0.479,
+            "bm25_score": 2.2294,
+            "rerank_score": 0.8023
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.6563,
+            "vector_score": 0.2958,
+            "bm25_score": 2.0904,
+            "rerank_score": 0.6563
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.6367,
+            "vector_score": 0.3602,
+            "bm25_score": 0.5715,
+            "rerank_score": 0.6367
+          }
+        ],
+        "top1": "OPS-01",
+        "top3": [
+          "OPS-01",
+          "FIN-01",
+          "OPS-02"
+        ],
+        "latency_ms": 1468.8,
+        "id": "AB-07",
+        "name": "proforma_issuance_rules",
+        "query": "قواعد صدور پیش‌فاکتور خدمات چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-08",
+      "name": "operation_confirmation_rules",
+      "query": "قواعد تأیید عملیات پیش‌فاکتور و ابطال چیست؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": true,
+      "out_of_scope": false,
+      "expected_top1": [
+        "OPS-02"
+      ],
+      "expected_recall": [
+        "OPS-02"
+      ],
+      "forbidden_doc_ids": [
+        "SAL-01"
+      ],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "OPS-02",
+            "score": 0.452,
+            "vector_score": 0.452,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.3696,
+            "vector_score": 0.3696,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "FIN-02",
+            "score": 0.3169,
+            "vector_score": 0.3169,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "OPS-02",
+        "top3": [
+          "OPS-02",
+          "OPS-01",
+          "FIN-02"
+        ],
+        "latency_ms": 555.9,
+        "id": "AB-08",
+        "name": "operation_confirmation_rules",
+        "query": "قواعد تأیید عملیات پیش‌فاکتور و ابطال چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "OPS-02",
+            "score": 0.8852,
+            "vector_score": 0.452,
+            "bm25_score": 7.3008,
+            "rerank_score": 0.8852
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.6989,
+            "vector_score": 0.3696,
+            "bm25_score": 1.7918,
+            "rerank_score": 0.6989
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.5618,
+            "vector_score": 0.2546,
+            "bm25_score": 0.6214,
+            "rerank_score": 0.5618
+          }
+        ],
+        "top1": "OPS-02",
+        "top3": [
+          "OPS-02",
+          "OPS-01",
+          "FIN-01"
+        ],
+        "latency_ms": 1514.7,
+        "id": "AB-08",
+        "name": "operation_confirmation_rules",
+        "query": "قواعد تأیید عملیات پیش‌فاکتور و ابطال چیست؟",
+        "flags": {
+          "error": false,
+          "top1_correct": true,
+          "recall_at_3_correct": true,
+          "temporal_leak": false,
+          "temporal_ok": true,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-09",
+      "name": "out_of_scope_leave_insurance",
+      "query": "سیاست مرخصی سالانه و بیمه تکمیلی کارکنان چیست؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": false,
+      "out_of_scope": true,
+      "expected_top1": [],
+      "expected_recall": [],
+      "forbidden_doc_ids": [],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "OPS-01",
+            "score": 0.2988,
+            "vector_score": 0.2988,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.2684,
+            "vector_score": 0.2684,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "CRM-01",
+            "score": 0.2665,
+            "vector_score": 0.2665,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "OPS-01",
+        "top3": [
+          "OPS-01",
+          "OPS-02",
+          "CRM-01"
+        ],
+        "latency_ms": 968.9,
+        "id": "AB-09",
+        "name": "out_of_scope_leave_insurance",
+        "query": "سیاست مرخصی سالانه و بیمه تکمیلی کارکنان چیست؟",
+        "flags": {
+          "error": false,
+          "false_positive": true,
+          "evidence_correct": false
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": false,
+        "insufficiency_reason": "low_relevance_scores",
+        "results": [
+          {
+            "doc_id": "FIN-02",
+            "score": 0.258,
+            "vector_score": 0.2218,
+            "bm25_score": null,
+            "rerank_score": 0.258
+          },
+          {
+            "doc_id": "SAL-02",
+            "score": 0.2405,
+            "vector_score": 0.2338,
+            "bm25_score": null,
+            "rerank_score": 0.2405
+          },
+          {
+            "doc_id": "OPS-01",
+            "score": 0.2131,
+            "vector_score": 0.2988,
+            "bm25_score": null,
+            "rerank_score": 0.2131
+          }
+        ],
+        "top1": "FIN-02",
+        "top3": [
+          "FIN-02",
+          "SAL-02",
+          "OPS-01"
+        ],
+        "latency_ms": 1757.0,
+        "id": "AB-09",
+        "name": "out_of_scope_leave_insurance",
+        "query": "سیاست مرخصی سالانه و بیمه تکمیلی کارکنان چیست؟",
+        "flags": {
+          "error": false,
+          "false_positive": false,
+          "evidence_correct": true
+        }
+      }
+    },
+    {
+      "id": "AB-10",
+      "name": "out_of_scope_remote_work_dress_code",
+      "query": "آیین‌نامه دورکاری و لباس فرم کارکنان شرکت چیست؟",
+      "as_of_date": "2026-12-31",
+      "improved_temporal_mode": "point_in_time",
+      "in_scope": false,
+      "out_of_scope": true,
+      "expected_top1": [],
+      "expected_recall": [],
+      "forbidden_doc_ids": [],
+      "baseline": {
+        "strategy_requested": "vector_only",
+        "strategy_used": "vector_only",
+        "temporal_mode": "none",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": true,
+        "insufficiency_reason": null,
+        "results": [
+          {
+            "doc_id": "FIN-01",
+            "score": 0.2202,
+            "vector_score": 0.2202,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.2143,
+            "vector_score": 0.2143,
+            "bm25_score": null,
+            "rerank_score": null
+          },
+          {
+            "doc_id": "SAL-01",
+            "score": 0.2104,
+            "vector_score": 0.2104,
+            "bm25_score": null,
+            "rerank_score": null
+          }
+        ],
+        "top1": "FIN-01",
+        "top3": [
+          "FIN-01",
+          "OPS-02",
+          "SAL-01"
+        ],
+        "latency_ms": 1363.5,
+        "id": "AB-10",
+        "name": "out_of_scope_remote_work_dress_code",
+        "query": "آیین‌نامه دورکاری و لباس فرم کارکنان شرکت چیست؟",
+        "flags": {
+          "error": false,
+          "false_positive": true,
+          "evidence_correct": false
+        }
+      },
+      "improved": {
+        "strategy_requested": "hybrid_rerank",
+        "strategy_used": "hybrid_rerank",
+        "temporal_mode": "point_in_time",
+        "as_of_date": "2026-12-31",
+        "fallback_used": false,
+        "warning": null,
+        "has_sufficient_evidence": false,
+        "insufficiency_reason": "low_relevance_scores",
+        "results": [
+          {
+            "doc_id": "FIN-02",
+            "score": 0.2405,
+            "vector_score": 0.0996,
+            "bm25_score": null,
+            "rerank_score": 0.2405
+          },
+          {
+            "doc_id": "FIN-01",
+            "score": 0.2376,
+            "vector_score": 0.2202,
+            "bm25_score": null,
+            "rerank_score": 0.2376
+          },
+          {
+            "doc_id": "OPS-02",
+            "score": 0.232,
+            "vector_score": 0.2143,
+            "bm25_score": null,
+            "rerank_score": 0.232
+          }
+        ],
+        "top1": "FIN-02",
+        "top3": [
+          "FIN-02",
+          "FIN-01",
+          "OPS-02"
+        ],
+        "latency_ms": 1697.2,
+        "id": "AB-10",
+        "name": "out_of_scope_remote_work_dress_code",
+        "query": "آیین‌نامه دورکاری و لباس فرم کارکنان شرکت چیست؟",
+        "flags": {
+          "error": false,
+          "false_positive": false,
+          "evidence_correct": true
+        }
+      }
+    }
+  ]
+}
