@@ -99,6 +99,7 @@ FastAPI Routers (/api/v1/auth, reports, proformas, instructions, knowledge, chat
 
 - یک تراکنش کوتاه: بررسی مشتری/شعبه/خدمت فعال/سقف تخفیف → (در صورت `supersedes_token`) قفل ردیف pending با `SELECT ... FOR UPDATE` و بررسی مالکیت/شعبه/وضعیت `pending` → علامت‌گذاری `superseded` → درج ردیف `pending` جدید با توکن و کلید Idempotency یکتا → `COMMIT`.
 - `UNIQUE(idempotency_key)` در DB مانع رقابت هم‌زمان است؛ در صورت برخورد `IntegrityError` تراکنش rollback و خطای `409` برگردانده می‌شود.
+- `idempotency_key` یک فیلد اختیاری در بدنه JSON مرحله prepare است (`POST /api/v1/proformas/drafts` و `/{proforma_id}/void-draft`) که کلاینت می‌تواند ارسال کند — در هدر HTTP نیست؛ در صورت ارسال‌نشدن، سرور UUID تولید می‌کند و در پاسخ برمی‌گرداند.
 - هیچ رکورد کسب‌وکاری (proforma) در این مرحله ساخته نمی‌شود.
 
 ### ۳.۲ تأیید ثبت (`confirm` روی `create_proforma`)
@@ -135,6 +136,10 @@ FastAPI Routers (/api/v1/auth, reports, proformas, instructions, knowledge, chat
 ---
 
 ## ۴. محدودیت‌های شناخته‌شده و نقشه راه اولویت‌دار
+
+> **وضعیت پوشش نیازمندی‌ها:** همه نیازمندی‌های اصلی پیاده‌سازی شده‌اند:
+> گزارش‌های عددی قطعی با RBAC و جداسازی شعبه؛ پرسش‌وپاسخ سیاستی RAG ترکیبی/زمانی با کنترل کفایت شواهد و امتناع؛ پیش‌فاکتور و ابطال دومرحله‌ای با Idempotency و Audit Log؛ دستورالعمل‌های رفتاری پویا؛ داشبورد فارسی RTL و Trace؛ و Eval Suite ۳۶ سناریویی + آزمایش A/B (شواهد عددی در [EVALUATION_REPORT.md](EVALUATION_REPORT.md)).
+> موارد فهرست‌شده در ادامه محدودیت‌ها و trade-offهای آگاهانه‌اند، نه قابلیت‌های جامانده؛ برای هر مورد دلیل و راهکار پیشنهادی در نقشه راه آمده است.
 
 ### محدودیت‌های فعلی (صادقانه)
 

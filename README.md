@@ -273,6 +273,10 @@ uv run ruff check .
 # Unit + Integration (بدون فراخوانی سرویس‌های خارجی؛ ۳۲۳ تست: ۳۰۲ تست قبلی + ۲۱ تست Eval Harness)
 uv run pytest -v -m "not live"
 
+# اجرای جداگانه هر مجموعه (Integration به PostgreSQL محلی نیاز دارد؛ تست‌های live در tests/integration بدون کلید خودکار skip می‌شوند)
+uv run pytest -v tests/unit
+uv run pytest -v tests/integration
+
 # Live smoke tests (نیازمند کلیدهای واقعی AvalAI و LLM)
 uv run pytest -v -m live
 
